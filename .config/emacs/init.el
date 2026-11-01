@@ -104,19 +104,27 @@
   (setq org-insert-heading-respect-content t)
 
   ;; Only use tasks.org
-  (setq org-agenda-files '("~/Documents/org/tasks.org"))
+  (setq org-agenda-files '(
+			   "~/Documents/org/agenda/INBOX.org"
+			   "~/Documents/org/agenda/TODO.org"
+			   "~/Documents/org/agenda/WAIT.org"
+			   "~/Documents/org/agenda/PROJECTS.org"
+			   "~/Documents/org/agenda/SOMEDAY.org"
+			   ))
 
   ;; The state changes are logged into a `drawer' instead of polluting
   ;; the content
   (setq org-log-done 'time)
   (setq org-log-into-drawer t)
-  (global-set-key (kbd "C-c l") #'org-store-link)
-  (global-set-key (kbd "C-c a") #'org-agenda)
-  (global-set-key (kbd "C-c c") #'org-capture)
+  (keymap-global-set "C-c l" #'org-store-link)
+  (keymap-global-set "C-c a" #'org-agenda)
+  (keymap-global-set "C-c c"
+		  (lambda () (interactive) (org-capture nil "t"))
+		  )
   (setq org-return-follows-link t)
 
   (setq org-capture-templates
-	'(("t" "TODO" entry (file "~/Documents/org/tasks.org")
+	'(("t" "TODO" entry (file "~/Documents/org/agenda/INBOX.org")
            "* TODO %?\n"))
 	)
 
@@ -143,6 +151,7 @@
   (setq denote-sort-dired-extra-prompts nil)
   (setq denote-sort-dired-default-sort-component 'title)
   (setq denote-sort-dired-default-reverse-sort 1)
+  (setq denote-date-format "%FT%T%z")
   
 
   ;; Automatically rename Denote buffers when opening them so that
