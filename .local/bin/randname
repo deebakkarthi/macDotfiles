@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+function arr_rand_index {
+	# Access the array via nameref
+	# Pass in a name rather than actual values
+	# i.e pass in VAR instead of $VAR
+	local -n arr="${1}"
+	echo $(($RANDOM % "${#arr[@]}"))
+}
+
+function arr_rand_elem {
+	# Access the array via nameref
+	# Pass in name of the variable rather than the values
+	# i.e pass in VAR instead of $VAR
+	local -n arr="${1}"
+	echo "${arr[$(arr_rand_index "$1")]}"
+
+}
+
+
+# Taken from https://www.seriss.com/people/erco/unixtools/hostnames.html
+# Names of US Lakes
+NAMES=(action enid marion sawtooth alturas erie meade seeley bantam fairfax
+	merritt seminole baron fallriver michigan sevuer beaver fenton
+	minnetonkas shasta beshear geneva mono sinclair bluestone george
+	navajo spirit bluewater greenbo okeechobee storm burke greers ontario
+	stump caddo greeson ozarks summer candlewood gull patoka sunapee cedar
+	harding peck superior champlain harris perry sutton claytor hartwell
+	placid tahoe como hauser pleasant texoma cowan heron pontchartrain
+	travis crater higgins powell trinity crescent holt pyramid tule crystal
+	horsehead redfish tupper cumberland houghton rend tygart cypress huron
+	rico ute degray isabella rush verret delta kickapoo sabbatia walker
+	donner kissimmee sabine walloon eagle leech sakakawea wheeler elk
+	liberty salton wilson elwell locust sardis zoar emporia lurleen
+	saugatuck)
+
+arr_rand_elem NAMES
