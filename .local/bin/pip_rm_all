@@ -8,7 +8,7 @@ else
 	# Only uninstall if there are packages to uninstall
 	# $(pip freeze) returns 0 even if there are no packages
 	# Hence check for a non empty string
-	if [ ! -z $(pip freeze) ];then
+	if [ ! -z "$(pip freeze)" ];then
 		pip freeze | xargs pip uninstall -y
 	else
 		echo -ne "$PROGNAME: No packages to uninstall\n"
