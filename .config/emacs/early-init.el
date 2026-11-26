@@ -42,3 +42,5 @@
  frame-resize-pixelwise t
  frame-inhibit-implied-resize 'force
       )
+
+(setq confirm-kill-emacs 'yes-or-no-p)

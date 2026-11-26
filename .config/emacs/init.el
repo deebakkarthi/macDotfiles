@@ -52,7 +52,8 @@
 ;; Turn off hard wrap
 (auto-fill-mode -1)
 ;; Don't truncate lines. Let them go off screen
-(setq truncate-lines t)
+(set-default 'truncate-lines t)
+(set-default 'truncate-partial-width-windows nil)
 
 
 (setopt display-fill-column-indicator-column 80)
@@ -61,14 +62,11 @@
 
 ;; A frame is OS window. What you would call a "pane" is what emacs
 ;; considers a window.
-(set-face-attribute 'default nil :family "Ubuntu Mono" :height 240 :weight 'regular)
+(set-face-attribute 'default nil :family "IosevkaTerm Nerd Font Mono"
+		    :height 190 :weight 'regular)
 
 ;; Disable the damn thing by making it disposable.
 (setq custom-file (make-temp-file "emacs-custom-"))
-
-;; (use-package doom-modeline
-;;   :init (doom-modeline-mode 1)
-;;   :custom ((doom-modeline-height 15)))
 
 (use-package evil
   :init
@@ -111,6 +109,14 @@
 			   "~/Documents/org/agenda/PROJECTS.org"
 			   "~/Documents/org/agenda/SOMEDAY.org"
 			   ))
+
+  (setq org-outline-path-complete-in-steps t)
+  (setq org-refile-use-outline-path 'file) 
+
+  (setq org-refile-targets '(
+			     ("~/Documents/org/agenda/TODO.org" . (:maxlevel . 1))
+			     )
+	)
 
   ;; The state changes are logged into a `drawer' instead of polluting
   ;; the content
