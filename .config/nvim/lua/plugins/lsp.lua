@@ -51,7 +51,9 @@ return {
 						vim.lsp.buf.hover({ border = "single" })
 					end, { buffer = event.buf })
 					vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = event.buf })
+					vim.keymap.set("n", "<leader>gd", "<cmd>tab split | lua vim.lsp.buf.definition()<CR>", { buffer = event.buf })
 					vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = event.buf })
+					vim.keymap.set("n", "<leader>gD", "<cmd>tab split | lua vim.lsp.buf.declaration()<CR>", { buffer = event.buf })
 					vim.keymap.set("n", "gr", vim.lsp.buf.references, { buffer = event.buf })
 					vim.keymap.set("n", "<leader>vd", vim.diagnostic.open_float, { buffer = event.buf })
 				end,
