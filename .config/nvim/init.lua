@@ -77,6 +77,9 @@ vim.o.undofile = true
 -- Recognize .v files as verilog instead of V-lang
 vim.g.filetype_v = "verilog"
 
+-- Continue comments with <RET> is pressed whilst in INSERT mode
+vim.opt.formatoptions:append("r")
+
 --vim.opt.spelllang = "en_us"
 --vim.opt.spell = true
 
