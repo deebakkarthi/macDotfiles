@@ -62,7 +62,7 @@
 
 ;; A frame is OS window. What you would call a "pane" is what emacs
 ;; considers a window.
-(set-face-attribute 'default nil :family "IosevkaTerm Nerd Font Mono"
+(set-face-attribute 'default nil :family "JetBrainsMono Nerd Font Mono"
 		    :height 190 :weight 'regular)
 
 ;; Disable the damn thing by making it disposable.
@@ -101,22 +101,10 @@
   ;; new heading AFTER the content instead of after the heading
   (setq org-insert-heading-respect-content t)
 
-  ;; Only use tasks.org
+  ;; Only use INBOX.org
   (setq org-agenda-files '(
 			   "~/Documents/org/agenda/INBOX.org"
-			   "~/Documents/org/agenda/TODO.org"
-			   "~/Documents/org/agenda/WAIT.org"
-			   "~/Documents/org/agenda/PROJECTS.org"
-			   "~/Documents/org/agenda/SOMEDAY.org"
 			   ))
-
-  (setq org-outline-path-complete-in-steps t)
-  (setq org-refile-use-outline-path 'file) 
-
-  (setq org-refile-targets '(
-			     ("~/Documents/org/agenda/TODO.org" . (:maxlevel . 1))
-			     )
-	)
 
   ;; The state changes are logged into a `drawer' instead of polluting
   ;; the content

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+PROGNAME="$(basename "$0")"
+
+if [[ "$#" -eq 0 ]]; then
+	sudo pmset -a disablesleep 1
+	echo "Sleep Disabled"
+	exit 0
+fi
+
+
+if [[ "$1" = "-i" ]]; then
+	sudo pmset -a disablesleep 0
+	echo "Sleep Enabled"
+	exit 0
+else
+	echo "$PROGNAME: invalid argument"
+	exit 1
+fi
+
