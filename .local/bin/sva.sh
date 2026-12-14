@@ -3,7 +3,7 @@
 # Find the first venv dir and source it
 
 
-function is_venv_in_dir() {
+is_venv_in_dir() {
 	local dir=$1
 	if [[ -d $dir/venv ]];then
 		echo true
